@@ -1,0 +1,93 @@
+{
+  "info": {
+    "name": "Lab2 REST",
+    "_postman_id": "b58e1b4a-0000-4000-8000-lab2rest",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Success",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8082/api/process",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "process"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"uid\": \"1\",\n  \"operationUid\": \"op-1\",\n  \"systemName\": \"WEB\",\n  \"systemTime\": \"2025-10-05T12:00:00+03:00\",\n  \"source\": \"site\",\n  \"communicationId\": 100,\n  \"templateId\": 8,\n  \"productCode\": 1500,\n  \"smsCode\": 10\n}"
+        }
+      }
+    },
+    {
+      "name": "Validation - missing uid",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8082/api/process",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "process"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"operationUid\": \"op-1\",\n  \"systemTime\": \"2025-10-05T12:00:00+03:00\",\n  \"communicationId\": 100\n}"
+        }
+      }
+    },
+    {
+      "name": "Unsupported uid=123",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8082/api/process",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "process"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"uid\": \"123\",\n  \"operationUid\": \"op-1\",\n  \"systemTime\": \"2025-10-05T12:00:00+03:00\",\n  \"communicationId\": 100\n}"
+        }
+      }
+    }
+  ]
+}
